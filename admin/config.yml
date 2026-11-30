@@ -1,7 +1,7 @@
 # Decap CMS configuration. Edits are committed to your GitHub repository, then Netlify rebuilds the site.
 # No passwords, tokens or API keys belong in this file.
 backend:
-  name: github
+  name: git-gateway
   repo: sapkotareeta1245-droid/sample          # REQUIRED: replace with the real GitHub "owner/repository" once it exists
   branch: main              # the branch Netlify deploys
 
