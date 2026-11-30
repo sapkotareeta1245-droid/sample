@@ -1,0 +1,50 @@
+# Netlify configuration (copy to the project root).
+[build]
+  publish = "."
+  # 1) content/*.json -> data/*.js (the CMS edits the JSON)   2) real-domain SEO files (sitemap, canonicals, ...)
+  command = "node tools/build-data.mjs && node tools/seo-build.mjs"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Keep the admin and helper files out of search results (no redirects are used anywhere).
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/tools/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/README.md"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/SEO.md"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/CMS.md"
+  [headers.values]
+    X-Robots-Tag = "noindex"

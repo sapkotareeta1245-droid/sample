@@ -1,0 +1,174 @@
+# Decap CMS configuration. Edits are committed to your GitHub repository, then Netlify rebuilds the site.
+# No passwords, tokens or API keys belong in this file.
+backend:
+  name: github
+  repo: OWNER/REPO          # REQUIRED: replace with the real GitHub "owner/repository" once it exists
+  branch: main              # the branch Netlify deploys
+
+# Lets you test the admin on your own computer with `npx decap-server` (only used on localhost).
+local_backend: true
+
+publish_mode: simple
+media_folder: "assets/uploads"      # where uploaded photos are saved in the repo
+public_folder: "/assets/uploads"    # where they appear on the website
+locale: "en"
+
+collections:
+  - name: settings
+    label: "Website content"
+    files:
+      # ------------------------------------------------------------------ business details
+      - name: site
+        label: "Business details"
+        file: "content/site.json"
+        format: json
+        fields:
+          - { label: "Business name", name: name, widget: string }
+          - { label: "Short name", name: short, widget: string, required: false }
+          - { label: "Currency label shown before prices (e.g. Rs or NPR)", name: currency, widget: string }
+          - { label: "Phone (as shown)", name: phoneDisplay, widget: string }
+          - { label: "Phone (dialing format, e.g. +977...)", name: phoneTel, widget: string }
+          - { label: "WhatsApp number (digits with country code; leave empty unless confirmed)", name: whatsapp, widget: string, required: false }
+          - label: "Address"
+            name: address
+            widget: object
+            fields:
+              - { label: "Plus Code", name: plusCode, widget: string, required: false }
+              - { label: "Street / area", name: street, widget: string, required: false }
+              - { label: "Town / locality", name: locality, widget: string }
+              - { label: "Province / region", name: region, widget: string }
+              - { label: "Postal code", name: postalCode, widget: string, required: false }
+              - { label: "Country", name: country, widget: string }
+          - { label: "Google Maps search text (verified address or Plus Code)", name: mapsQuery, widget: string }
+          - { label: "Opening hours (leave empty until confirmed)", name: hours, widget: text, required: false }
+          - { label: "Typical price range", name: priceRange, widget: string, required: false }
+          - label: "Google rating (only if verified; shown as given, never invented)"
+            name: google
+            widget: object
+            required: false
+            fields:
+              - { label: "Rating (e.g. 4.3)", name: rating, widget: number, value_type: float, min: 0, max: 5, required: false }
+              - { label: "Number of reviews", name: reviews, widget: number, value_type: int, min: 0, required: false }
+          - label: "Social links (verified only)"
+            name: social
+            widget: object
+            required: false
+            fields:
+              - { label: "Facebook", name: facebook, widget: string, required: false }
+              - { label: "Instagram", name: instagram, widget: string, required: false }
+              - { label: "TikTok", name: tiktok, widget: string, required: false }
+          - { label: "Photos are still stock images (untick once all photos are real photos of the business)", name: stockPhotos, widget: boolean, default: true }
+          - label: "Photos (always add descriptive alt text)"
+            name: images
+            widget: object
+            required: false
+            # ADAPT: one object per image slot used by the site (same names as in data/site.js image slots).
+            fields:
+              - label: "Home hero and contact banner"
+                name: hero
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "Home photo band"
+                name: journey
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "Services photo and banner"
+                name: desk
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "How it works banner"
+                name: room
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "Australia photo"
+                name: dest_australia
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "Canada photo"
+                name: dest_canada
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "United Kingdom photo"
+                name: dest_uk
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "United States photo"
+                name: dest_usa
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+              - label: "Japan photo"
+                name: dest_japan
+                widget: object
+                required: false
+                fields:
+                  - { label: "Photo", name: src, widget: image, required: false }
+                  - { label: "Alt text (describe what the photo shows)", name: alt, widget: string, required: false }
+
+      # ------------------------------------------------------------------ destinations, services, steps, proof
+      - name: consultancy
+        label: "Destinations, services and steps"
+        file: "content/consultancy.json"
+        format: json
+        fields:
+          - { label: "This content is still SAMPLE (untick once confirmed by the owner)", name: isSample, widget: boolean, default: true }
+          - label: "Destinations"
+            name: destinations
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "ID (lowercase, no spaces)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Use lowercase letters, numbers and dashes only"] }
+              - { label: "Country", name: name, widget: string }
+              - { label: "Short note (only verified facts)", name: note, widget: string, required: false }
+              - { label: "Photo slot (dest_australia, dest_canada, dest_uk, dest_usa, dest_japan; a new country shows a letter until a slot is added)", name: image, widget: string, required: false }
+          - label: "Services"
+            name: services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Description", name: text, widget: text }
+          - label: "Process steps"
+            name: steps
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Description", name: text, widget: string }
+          - label: "Proof (real figures only)"
+            name: proof
+            widget: object
+            fields:
+              - { label: "Years in operation", name: years, widget: string, required: false }
+              - { label: "Students counselled", name: students, widget: string, required: false }
+              - label: "Student stories (with consent)"
+                name: testimonials
+                widget: list
+                required: false
+                fields:
+                  - { label: "Name", name: name, widget: string }
+                  - { label: "Destination and course", name: context, widget: string }
+                  - { label: "Story", name: quote, widget: text }
