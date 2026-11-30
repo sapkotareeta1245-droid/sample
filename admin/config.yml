@@ -2,7 +2,7 @@
 # No passwords, tokens or API keys belong in this file.
 backend:
   name: github
-  repo: OWNER/REPO          # REQUIRED: replace with the real GitHub "owner/repository" once it exists
+  repo: sapkotareeta1245-droid/sample          # REQUIRED: replace with the real GitHub "owner/repository" once it exists
   branch: main              # the branch Netlify deploys
 
 # Lets you test the admin on your own computer with `npx decap-server` (only used on localhost).
